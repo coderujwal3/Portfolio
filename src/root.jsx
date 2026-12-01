@@ -102,6 +102,12 @@ export function Layout({ children }) {
           content="https://ujwalsingh.tech/ujwal.png"
         />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="Ujwal Singh — Blog"
+          href="/rss.xml"
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

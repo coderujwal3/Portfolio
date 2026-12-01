@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ujwalsingh.tech/sitemap.xml
+Blog: https://ujwalsingh.tech/blog

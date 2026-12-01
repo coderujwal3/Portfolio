@@ -13,6 +13,8 @@
 (https://ujwalsingh.tech/experience): Experience Page of Portfolio, displays my experience in different fields that I had gained so far.
 - [Projects]
 (https://ujwalsingh.tech/projects): Projects Page of Portfolio, displays my both featured and big-projects that I had worked more harder, visit github to explore more projects. 
+- [Blog]
+(https://ujwalsingh.tech/blog): Project case studies, technology lessons, and learning notes about AI/ML, full-stack development, cybersecurity, and digital forensics.
 - [Contact]
 (https://ujwalsingh.tech/contact): Contact page of Portfolio, you can contact me via mailing me, just fill the form and you will get response within 24-hours.
 

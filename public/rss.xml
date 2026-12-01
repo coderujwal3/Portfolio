@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Ujwal Singh — Blog</title>
+    <link>https://ujwalsingh.tech/blog</link>
+    <description>Project case studies, technology lessons, and learning notes from Ujwal Singh.</description>
+    <language>en-IN</language>
+    <item>
+      <title>Beyond EXIF: Building forensic-image - A Python Digital Image Forensics Framework</title>
+      <link>https://ujwalsingh.tech/blog/building-image-forensic</link>
+      <guid isPermaLink="true">https://ujwalsingh.tech/blog/building-image-forensic</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+      <description>How forensic-image combines binary parsing, evidence preservation, cryptographic hashing, image fingerprints, statistical analysis, and structured reports.</description>
+    </item>
+  </channel>
+</rss>

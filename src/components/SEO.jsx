@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { getPostBySlug } from '../data/posts.js';
 
 const SITE_URL = 'https://ujwalsingh.tech';
 const PERSON_ID = `${SITE_URL}/#person`;
@@ -30,6 +31,11 @@ const pageMetadata = {
     title: 'Engineering Projects | Ujwal Singh',
     description:
       'Explore Ujwal Singh’s engineering projects in AI, cybersecurity, digital forensics, Python tooling, full-stack development, and open source.',
+  },
+  '/blog': {
+    title: 'Blog | Ujwal Singh',
+    description:
+      'Read Ujwal Singh’s project case studies, practical technology lessons, and learning notes across AI, full-stack development, cybersecurity, and digital forensics.',
   },
   '/contact': {
     title: 'Contact Ujwal Singh | Collaboration & Opportunities',
@@ -68,12 +74,17 @@ export default function SEO() {
   useEffect(() => {
     const normalizedPath =
       pathname === '/' ? '/' : `/${pathname.split('/').filter(Boolean).join('/')}`;
+    const blogMatch = normalizedPath.match(/^\/blog\/([^/]+)$/);
+    const post = blogMatch ? getPostBySlug(blogMatch[1]) : null;
     const page = pageMetadata[normalizedPath];
-    const isNotFound = !page;
+    const isNotFound = !page && !post;
     const canonicalUrl =
       normalizedPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${normalizedPath}`;
-    const title = page?.title || 'Page Not Found | Ujwal Singh';
+    const title = post?.title
+      ? `${post.title} | Ujwal Singh`
+      : page?.title || 'Page Not Found | Ujwal Singh';
     const description =
+      post?.description ||
       page?.description ||
       'The requested page could not be found on Ujwal Singh’s portfolio.';
 
@@ -92,7 +103,15 @@ export default function SEO() {
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:url', canonicalUrl);
-    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:type', post ? 'article' : 'website');
+    if (post?.cover) {
+      upsertMeta('property', 'og:image', `${SITE_URL}${post.cover}`);
+      upsertMeta('property', 'og:image:alt', post.coverAlt);
+    }
+    if (post) {
+      upsertMeta('property', 'article:published_time', post.publishedAt);
+      upsertMeta('property', 'article:modified_time', post.updatedAt);
+    }
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
     upsertCanonical(canonicalUrl);
@@ -103,17 +122,94 @@ export default function SEO() {
       return;
     }
 
-    const schema = {
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      '@id': `${canonicalUrl}#webpage`,
-      url: canonicalUrl,
-      name: title,
-      description,
-      isPartOf: { '@id': WEBSITE_ID },
-      about: { '@id': PERSON_ID },
-      inLanguage: 'en-IN',
-    };
+    let schema;
+    if (post) {
+      const graph = [
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canonicalUrl}#breadcrumb`,
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Home',
+              item: `${SITE_URL}/`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Blog',
+              item: `${SITE_URL}/blog`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: post.title,
+              item: canonicalUrl,
+            },
+          ],
+        },
+        {
+          '@type': 'BlogPosting',
+          '@id': `${canonicalUrl}#article`,
+          headline: post.title,
+          description: post.description,
+          url: canonicalUrl,
+          mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+          datePublished: post.publishedAt,
+          dateModified: post.updatedAt,
+          author: { '@id': PERSON_ID },
+          publisher: { '@id': PERSON_ID },
+          image: `${SITE_URL}${post.cover}`,
+          articleSection: post.category,
+          keywords: post.tags.join(', '),
+          inLanguage: 'en-IN',
+        },
+        {
+          '@type': 'WebPage',
+          '@id': `${canonicalUrl}#webpage`,
+          url: canonicalUrl,
+          name: title,
+          description,
+          breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+          isPartOf: { '@id': WEBSITE_ID },
+          about: { '@id': PERSON_ID },
+          inLanguage: 'en-IN',
+        },
+      ];
+
+      if (post.faq.length > 0) {
+        graph.push({
+          '@type': 'FAQPage',
+          '@id': `${canonicalUrl}#faq`,
+          mainEntity: post.faq.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.answer,
+            },
+          })),
+        });
+      }
+
+      schema = {
+        '@context': 'https://schema.org',
+        '@graph': graph,
+      };
+    } else {
+      schema = {
+        '@context': 'https://schema.org',
+        '@type': normalizedPath === '/blog' ? 'Blog' : 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: title,
+        description,
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': PERSON_ID },
+        inLanguage: 'en-IN',
+      };
+    }
 
     const script =
       existingSchema || document.createElement('script');

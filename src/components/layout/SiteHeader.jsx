@@ -7,6 +7,7 @@ const navItems = [
   { label: "Skills", to: "/skills" },
   { label: "Experience", to: "/experience" },
   { label: "Projects", to: "/projects" },
+  { label: "Blog", to: "/blog" },
   { label: "Contact", to: "/contact" },
 ];
 

@@ -55,9 +55,9 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="relative z-[1] mx-auto grid w-[min(1120px,calc(100%-72px))] grid-cols-[0.9fr_1.1fr] items-start gap-[clamp(30px,5vw,72px)] pt-[100px] pb-[100px] max-[1000px]:w-[min(100%-54px,900px)] max-[720px]:w-[calc(100%-36px)] max-[720px]:grid-cols-1 max-[720px]:gap-[31px] max-[720px]:pt-16 max-[720px]:pb-[70px] max-[420px]:w-[calc(100%-28px)]">
+    <section className="relative z-1 mx-auto grid w-[min(1120px,calc(100%-72px))] grid-cols-[0.9fr_1.1fr] items-start gap-[clamp(30px,5vw,72px)] pt-[100px] pb-[100px] max-[1000px]:w-[min(100%-54px,900px)] max-[720px]:w-[calc(100%-36px)] max-[720px]:grid-cols-1 max-[720px]:gap-[31px] max-[720px]:pt-16 max-[720px]:pb-[70px] max-[420px]:w-[calc(100%-28px)]">
       <div className="pt-4 max-[720px]:pt-0">
-        <p className="m-0 flex items-center gap-[10px] font-dm-mono text-[9px] font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+        <p className="m-0 flex items-center gap-2.5 font-dm-mono text-[9px] font-medium uppercase tracking-[0.16em] text-(--accent)">
           <span className="inline-block h-[7px] w-[7px] shrink-0 rounded-full bg-[#43b59e] shadow-[0_0_0_4px_rgba(67,181,158,0.12)] animate-pulse" />{" "}
           OPEN TO GOOD CONVERSATIONS
         </p>

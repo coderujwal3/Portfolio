@@ -13,6 +13,13 @@ export default {
     "/skills",
     "/experience",
     "/projects",
+    "/blog",
+    "/blog/building-image-forensic",
+    "/blog/building-phoenix-shell",
+    "/blog/designing-scamsentry-ai",
+    "/blog/building-dhoomchhalle",
+    "/blog/building-samwaad",
+    "/blog/building-attendance-face-recognition",
     "/contact",
   ],
 } satisfies Config;
